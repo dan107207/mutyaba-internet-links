@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUTYABA INTER INTERNET LINKS </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#000000;
+      --card:#6ea4db;
+      --muted:#98a0b3;
+      --accent1:#00eaff;
+      --accent2:#7b2ff7;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#eaf0ff;background:linear-gradient(180deg,var(--bg),#070708);-webkit-font-smoothing:antialiased}
+    .topbar{
+      position:fixed;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+      backdrop-filter: blur(6px);background: linear-gradient(180deg, rgba(11,11,13,0.6), rgba(11,11,13,0.35));
+      border-bottom:1px solid rgba(255,255,255,0.03);z-index:20;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#04111a;
+      box-shadow:0 6px 18px rgba(123,47,247,0.12);
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:#dfe9ff;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;opacity:0.95}
+    nav a:hover{background:var(--glass)}
+    .wrap{max-width:920px;margin:110px auto;padding:20px}
+    h1{margin:0 0 12px 0;font-size:28px;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .card{background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px;border-radius:10px;background:#0d0d0e;border:1px solid rgba(255,255,255,0.02)}
+    .meta{color:var(--muted);font-size:13px}
+    a.link{color:var(--accent1);text-decoration:none;font-weight:700}
+    .small{color:var(--muted);font-size:13px}
+    .search{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.02);color:#fff}
+    .btn{display:inline-block;padding:8px 10px;border-radius:8px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#04111a;font-weight:700;text-decoration:none}
+    .chip{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);margin-left:6px;font-size:13px}
+    .logoWrap{display:inline-flex;align-items:center;gap:12px}
+    .logoThumb{width:44px;height:44px;border-radius:8px;flex:0 0 44px;display:inline-flex;overflow:hidden;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#04111a;align-items:center;justify-content:center;font-weight:700}
+    .logoThumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .logoInitials{font-size:14px}
+    #detailPanel{margin-top:14px}
+    #detailPanel .preview{margin-top:12px;border-radius:10px;overflow:hidden;background:#000}
+    #detailPanel iframe{width:100%;height:300px;border:0}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand" aria-hidden="false">
+      <div class="logo">MR.</IMg></div>
+      <div>
+        <div style="font-weight:700">MUTYABA INTER INTERNET LINKS</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Curate, store & share</div>
+      </div>
+    </div>
+
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="linkspage.html" aria-current="page">Links</a>
+      <a href="about.html">About</a>
+      <a href="contacts.html">Contacts</a>
+      <a href="directory.html">Directory</a>
+    </nav>
+  </header>
+
+  <main class="wrap" role="main">
+    <h1>92 INTERNET LINKS' PAGE</h1>
+    <div class="grid">
+      <section class="card" aria-labelledby="links-heading">
+        <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+          <div>
+            <div id="links-heading" class="small">Links defined in this file</div>
+            <div class="meta" style="margin-top:6px">To easily get the links u want click on the search titles and type in the descriptions though some descriptions maynot be availab;le as per now bbut as time passes they will be added work with what is there</div>          </div>
+          <a class="btn" href="#source-note">update soon coming</a>
+        </div>
+
+        <input id="q" class="search" placeholder="Search titles / descriptions" style="margin-top:12px" />
+
+        <div id="linksList" class="list" aria-live="polite"></div>
+
+        <div id="empty" class="small" style="margin-top:10px;display:none">No links matched.</div>
+
+        <!-- detail panel shows a focused "part" for each website -->
+        <div id="detailPanel" class="card" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;align-items:center">
+              <div id="detailLogoContainer"></div>
+              <div>
+                <div id="detailTitle" style="font-weight:700;font-size:16px"></div>
+                <div id="detailUrl" class="small" style="margin-top:6px"></div>
+              </div>
+            </div>
+            <div>
+              <a id="openOriginal" class="btn" target="_blank" rel="noopener noreferrer">Open</a>
+            </div>
+          </div>
+          <div id="detailDesc" class="meta" style="margin-top:8px"></div>
+          <div id="detailTags" style="margin-top:10px"></div>
+          <div id="detailPreview" class="preview" style="display:none"></div>
+          <div style="margin-top:10px;text-align:right">
+            <button id="closeDetail" class="btn" style="background:transparent;color:#dfe9ff;border:1px solid rgba(255,255,255,0.04)">Close</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin:0 0 8px 0">Quick tips</h3>
+        <div class="small">
+          - Edit the LINKS array in this file to add your links.<br>
+          - Click "Details" on an item to open its dedicated part with preview (YouTube videos embed automatically).<br>
+          - Use the "Open" button in the part to visit the site.
+        </div>
+
+        <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <div style="margin-top:8px">
+          <div class="small">Example entry</div>
+          <pre style="background:#0b0b0c;padding:8px;border-radius:8px;margin-top:8px;color:#bcd">#social #message #
+          </pre>
+        </div>
+      </aside>
+    </div>
+
+    <footer style="margin-top:18px" class="small">© <span id="year"></span> • Links in code</footer>
+  </main>
+
+  <script>
+    // Define your links here. Edit this array in the file to add/remove links.
+    const LINKS = [
+        { title: 'YouTube', url: 'https://www.youtube.com/', desc: ' YouTube link ', tags: ['video','youtube'] },
+      { title: 'Instagram', url: 'https://www.instagram.com', desc: 'Profile / feed', tags: ['social','instagram'] },
+      { title: 'Facebook', url: 'https://www.facebook.com', desc: 'Social networking', tags: ['social','facebook'] },
+      { title: 'X (Twitter)', url: 'https://x.com', desc: 'Short updates and conversations', tags: ['social','microblog'] },
+      { title: 'LinkedIn', url: 'https://www.linkedin.com', desc: 'Professional networking', tags: ['social','business'] },
+      { title: 'Reddit', url: 'https://www.reddit.com', desc: 'Community forums and discussions', tags: ['social','forums'] },
+      { title: 'TikTok', url: 'https://www.tiktok.com', desc: 'Short-form mobile videos', tags: ['video','tiktok'] },
+      { title: 'Pinterest', url: 'https://www.pinterest.com', desc: 'Inspiration and visual bookmarks', tags: ['social','images'] },
+      { title: 'Tumblr', url: 'https://www.tumblr.com', desc: 'Microblogging and multimedia posts', tags: ['blog','microblog'] },
+      { title: 'WhatsApp Web', url: 'https://web.whatsapp.com', desc: 'Messaging (web client)', tags: ['messaging','chat'] },
+      { title: 'Telegram Web', url: 'https://web.telegram.org', desc: 'Cloud-based messaging (web)', tags: ['messaging','secure'] },
+      { title: 'Snapchat', url: 'https://www.snapchat.com', desc: 'Ephemeral multimedia messaging', tags: ['social','snap'] },
+
+      { title: 'Tech & Development | GitHub ', url: 'https://github.com', desc: 'for programmers', tags: ['tec'] },
+      { title: 'Development | Stack Overflow', url: 'https://stackoverflow.com', desc: 'Add, edit and export contacts', tags: ['tec'] },
+          { title: 'Mastodon', url: 'https://mastodon.social', desc: 'Federated social network', tags: ['social','federated'] },
+      { title: 'MDN Web Docs', url: 'https://developer.mozilla.org', desc: 'Official docs for HTML, CSS, JS and web APIs', tags: ['docs','web','mdn'] },
+  { title: 'Hacker News', url: 'https://news.ycombinator.com', desc: 'Startup and tech news community', tags: ['news','community'] },
+  { title: 'Dev.to', url: 'https://dev.to', desc: 'Community articles and tutorials for developers', tags: ['community','articles','tutorials'] },
+  { title: 'FreeCodeCamp', url: 'https://www.freecodecamp.org', desc: 'Learn to code — tutorials and projects', tags: ['learn','tutorials'] },
+  { title: 'Stack Exchange (Programming)', url: 'https://stackexchange.com', desc: 'Network of Q&A sites for developers', tags: ['community','qa'] },
+  { title: 'npm', url: 'https://www.npmjs.com', desc: 'Package registry for JavaScript', tags: ['packages','js','tooling'] },
+  { title: 'Yarn', url: 'https://yarnpkg.com', desc: 'Fast, reliable dependency manager', tags: ['packages','tooling'] },
+  { title: 'GitLab', url: 'https://gitlab.com', desc: 'Git repo management, CI/CD and DevOps', tags: ['git','ci','devops'] },
+  { title: 'CodePen', url: 'https://codepen.io', desc: 'Playground for front-end experiments', tags: ['frontend','playground','css'] },
+  { title: 'CodeSandbox', url: 'https://codesandbox.io', desc: 'Online IDE for web apps', tags: ['ide','sandbox','frontend'] },
+  { title: 'CSS-Tricks', url: 'https://css-tricks.com', desc: 'Articles, guides and snippets for front‑end dev', tags: ['css','frontend','articles'] },
+  { title: 'Docker', url: 'https://www.docker.com', desc: 'Container platform and tooling', tags: ['containers','devops'] },
+  { title: 'Kubernetes', url: 'https://kubernetes.io', desc: 'Container orchestration docs and guides', tags: ['k8s','devops','docs'] },
+  { title: 'LeetCode', url: 'https://leetcode.com', desc: 'Coding challenges and interview prep', tags: ['practice','algorithms'] },
+  // ...entertainmnet...
+{ title: 'Pluto TV', url: 'https://pluto.tv', desc: 'Free live TV and on‑demand movies', tags: ['streaming','tv','movies'] },
+{ title: 'Tubi', url: 'https://tubitv.com', desc: 'Free movies & TV shows', tags: ['streaming','movies'] },
+{ title: 'Crackle', url: 'https://www.crackle.com', desc: 'Free movies, TV, and originals', tags: ['streaming','movies','tv'] },
+{ title: 'Popcornflix', url: 'https://www.popcornflix.com', desc: 'Free movies & web series', tags: ['movies','free'] },
+{ title: 'Internet Archive — Movies', url: 'https://archive.org/details/movies', desc: 'Public domain and classic films', tags: ['archive','movies','publicdomain'] },
+{ title: 'Vimeo', url: 'https://vimeo.com', desc: 'Independent videos and short films', tags: ['video','indie'] },
+{ title: 'SoundCloud', url: 'https://soundcloud.com', desc: 'Music and audio from creators', tags: ['audio','music'] },
+{ title: 'Mixcloud', url: 'https://www.mixcloud.com', desc: 'DJ mixes, radio shows and podcasts', tags: ['audio','podcast','mixes'] },
+{ title: 'Itch.io', url: 'https://itch.io', desc: 'Indie games — many free', tags: ['games','indie','free'] },
+{ title: 'Kongregate', url: 'https://www.kongregate.com', desc: 'Browser games and indie titles', tags: ['games','browser'] },
+{ title: 'Newgrounds', url: 'https://www.newgrounds.com', desc: 'Games, art and animations', tags: ['games','art','community'] },
+{ title: 'Project Gutenberg', url: 'https://www.gutenberg.org', desc: 'Free ebooks and classics', tags: ['books','ebooks','free'] },
+{ title: 'Open Culture', url: 'http://www.openculture.com', desc: 'Free movies, courses, audiobooks & more', tags: ['education','culture','free'] },
+// ...existing code...
+
+  // design & creativity (free)
+  { title: 'Behance', url: 'https://www.behance.net', desc: 'Showcase and discover creative work', tags: ['design','portfolio'] },
+  { title: 'Dribbble', url: 'https://dribbble.com', desc: 'Design inspiration and portfolios', tags: ['design','inspiration'] },
+  { title: 'Figma', url: 'https://www.figma.com', desc: 'Collaborative UI/UX design — free tier for individuals', tags: ['design','ui','figma'] },
+  { title: 'Canva', url: 'https://www.canva.com', desc: 'Easy graphic design & templates — free tier', tags: ['design','templates'] },
+  { title: 'Adobe Express', url: 'https://www.adobe.com/express', desc: 'Quick creative tools and templates (free tier)', tags: ['design','templates'] },
+  { title: 'Unsplash', url: 'https://unsplash.com', desc: 'Free high‑resolution photos', tags: ['photos','assets'] },
+  { title: 'Pexels', url: 'https://www.pexels.com', desc: 'Free stock photos & videos', tags: ['photos','videos'] },
+  { title: 'Freepik', url: 'https://www.freepik.com', desc: 'Free vectors, PSDs and photos (attribution may be required)', tags: ['vectors','assets'] },
+  { title: 'Google Fonts', url: 'https://fonts.google.com', desc: 'Free fonts for web and print', tags: ['fonts','typography'] },
+  { title: 'Font Awesome', url: 'https://fontawesome.com', desc: 'Icons for web projects — free set available', tags: ['icons','fonts'] },
+  { title: 'Coolors', url: 'https://coolors.co', desc: 'Fast color scheme generator (free)', tags: ['colors','palettes'] },
+  { title: 'Color Hunt', url: 'https://colorhunt.co', desc: 'Curated free color palettes', tags: ['colors','palettes'] },
+  { title: 'HeroPatterns', url: 'https://www.heropatterns.com', desc: 'SVG background patterns (free)', tags: ['svg','patterns'] },
+  { title: 'Blobs.app', url: 'https://blobs.app', desc: 'Generate organic SVG shapes for illustrations', tags: ['svg','illustration'] },
+  { title: 'Humaaans', url: 'https://www.humaaans.com', desc: 'Free mix-and-match illustrations of people', tags: ['illustration','characters'] },
+  { title: 'Open Peeps', url: 'https://openpeeps.com', desc: 'Hand-drawn illustration library (free)', tags: ['illustration'] },
+  { title: 'SVGRepo', url: 'https://www.svgrepo.com', desc: 'Free SVGs and icons', tags: ['svg','icons'] },
+  { title: 'Iconmonstr', url: 'https://iconmonstr.com', desc: 'Simple free icons for projects', tags: ['icons'] },
+  { title: 'Mockup World', url: 'https://www.mockupworld.co', desc: 'Free mockups for presentations', tags: ['mockups','assets'] },
+  { title: 'Freebiesbug', url: 'https://freebiesbug.com', desc: 'Free design resources and UI kits', tags: ['ui','resources'] },
+   // ...existing code...
+  // AI & automation (free / useful)
+  { title: 'Hugging Face', url: 'https://huggingface.co', desc: 'Models, datasets, and Spaces for running ML projects', tags: ['ai','models','ml'] },
+  { title: 'Hugging Face Spaces', url: 'https://huggingface.co/spaces', desc: 'Host demo apps (Gradio/Streamlit) — free tier', tags: ['ai','deploy','spaces'] },
+  { title: 'Google Colab', url: 'https://colab.research.google.com', desc: 'Free Jupyter notebooks with GPU support', tags: ['notebook','gpu','colab'] },
+  { title: 'Kaggle', url: 'https://www.kaggle.com', desc: 'Datasets, notebooks and community competitions', tags: ['data','notebook','community'] },
+  { title: 'Papers With Code', url: 'https://paperswithcode.com', desc: 'Papers, code and leaderboards for ML research', tags: ['research','papers','code'] },
+  { title: 'Gradio', url: 'https://gradio.app', desc: 'Build interactive ML demos quickly (integrates with Spaces)', tags: ['ui','ml','demo'] },
+  { title: 'Streamlit', url: 'https://streamlit.io', desc: 'Create data apps and deploy ML demos', tags: ['ui','ml','apps'] },
+  { title: 'LangChain', url: 'https://langchain.dev', desc: 'Framework for building LLM applications and chains', tags: ['llm','framework'] },
+  { title: 'OpenAI', url: 'https://openai.com', desc: 'APIs for LLMs and tools (check free trial / quotas)', tags: ['llm','api'] },
+  { title: 'n8n', url: 'https://n8n.io', desc: 'Open-source workflow automation (self-host or cloud)', tags: ['automation','workflow','integration'] },
+  { title: 'Make (Integromat)', url: 'https://www.make.com', desc: 'Visual automation platform with a free tier', tags: ['automation','integration'] },
+  { title: 'Zapier', url: 'https://zapier.com', desc: 'Connect apps and automate tasks (free tier available)', tags: ['automation','integration'] },
+  { title: 'IFTTT', url: 'https://ifttt.com', desc: 'Simple applets to automate web and device actions', tags: ['automation','applets'] },
+  { title: 'GitHub Actions', url: 'https://github.com/features/actions', desc: 'CI/CD and automation workflows (free for public repos)', tags: ['ci','automation'] },
+  { title: 'GitLab CI/CD', url: 'https://docs.gitlab.com/ee/ci', desc: 'Pipelines, CI/CD and automation on GitLab', tags: ['ci','automation'] },
+  { title: 'Apache Airflow', url: 'https://airflow.apache.org', desc: 'Workflow orchestration for data & automation', tags: ['orchestration','workflow'] },
+  { title: 'Node-RED', url: 'https://nodered.org', desc: 'Flow-based automation for IoT and web integrations', tags: ['automation','iot'] },
+  { title: 'Hugging Face Inference API', url: 'https://huggingface.co/inference-api', desc: 'Run models via simple API (free tier available)', tags: ['api','inference'] },
+   { title: 'BBC News', url: 'https://www.bbc.com/news', desc: 'Global news coverage', tags: ['news','world'] },
+  { title: 'Reuters', url: 'https://www.reuters.com', desc: 'Breaking news and reporting', tags: ['news','business'] },
+  { title: 'The Guardian', url: 'https://www.theguardian.com/international', desc: 'International news and analysis', tags: ['news','analysis'] },
+  { title: 'Google News', url: 'https://news.google.com', desc: 'Aggregated headlines from many sources', tags: ['news','aggregator'] },
+  { title: 'The Verge', url: 'https://www.theverge.com', desc: 'Technology and culture news', tags: ['tech','news'] },
+  { title: 'TechCrunch', url: 'https://techcrunch.com', desc: 'Startup and tech industry news', tags: ['tech','startups'] },
+  
+// ...existing code...
+  // ...existing code...
+   
+// ...existing code...
+// ...existing code...b
+      // Add more entries below
+    ];
+
+    // Rendering + simple search + details part + favicons
+    const linksList = document.getElementById('linksList');
+    const q = document.getElementById('q');
+    const empty = document.getElementById('empty');
+    const detailPanel = document.getElementById('detailPanel');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailUrl = document.getElementById('detailUrl');
+    const detailDesc = document.getElementById('detailDesc');
+    const detailTags = document.getElementById('detailTags');
+    const detailPreview = document.getElementById('detailPreview');
+    const openOriginal = document.getElementById('openOriginal');
+    const closeDetail = document.getElementById('closeDetail');
+    const detailLogoContainer = document.getElementById('detailLogoContainer');
+
+    function escape(s){ return String(s||'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';'); }
+
+    function getFaviconUrl(u){
+      try{
+        const url = new URL(u, location.href);
+        return `https://www.google.com/s2/favicons?sz=128&domain=${url.hostname}`;
+      }catch(e){
+        return '';
+      }
+    }
+
+    function youtubeEmbedUrl(u){
+      try{
+        const url = new URL(u);
+        if (/youtube\.com$/i.test(url.hostname) || /youtu\.be$/i.test(url.hostname)){
+          let id = '';
+          if (url.hostname.includes('youtu.be')) id = url.pathname.slice(1);
+          else id = url.searchParams.get('v') || '';
+          return id ? `https://www.youtube.com/embed/${id}` : null;
+        }
+      }catch(e){}
+      return null;
+    }
+
+    function makeLogoElement(url, title, size = 44){
+      const wrap = document.createElement('div');
+      wrap.className = 'logoThumb';
+      wrap.style.width = size + 'px';
+      wrap.style.height = size + 'px';
+      const img = document.createElement('img');
+      const fav = getFaviconUrl(url);
+      if (fav) img.src = fav;
+      img.alt = title || 'logo';
+      img.onerror = () => {
+        img.remove();
+        const initials = document.createElement('div');
+        initials.className = 'logoInitials';
+        initials.textContent = (title || url).split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase();
+        wrap.appendChild(initials);
+      };
+      wrap.appendChild(img);
+      return wrap;
+    }
+
+    function render(filter = '') {
+      linksList.innerHTML = '';
+      const term = filter.trim().toLowerCase();
+      const filtered = LINKS.filter(l => {
+        if (!term) return true;
+        return (l.title || '').toLowerCase().includes(term)
+          || (l.desc || '').toLowerCase().includes(term)
+          || (l.tags || []).join(' ').toLowerCase().includes(term);
+      });
+
+      if (!filtered.length) {
+        empty.style.display = 'block';
+        return;
+      } else {
+        empty.style.display = 'none';
+      }
+
+      filtered.forEach((l, i) => {
+        const div = document.createElement('div');
+        div.className = 'item';
+
+        const left = document.createElement('div');
+        left.style.flex = '1';
+
+        const titleRow = document.createElement('div');
+        titleRow.style.display = 'flex';
+        titleRow.style.alignItems = 'center';
+        titleRow.className = 'logoWrap';
+
+        const logoThumb = makeLogoElement(l.url, l.title);
+        const textCol = document.createElement('div');
+        textCol.style.marginLeft = '12px';
+        const a = document.createElement('a');
+        a.className = 'link';
+        a.href = l.url;
+        a.target = l.url.startsWith('http') ? '_blank' : '_self';
+        a.rel = 'noopener noreferrer';
+        a.textContent = l.title || l.url;
+        const p = document.createElement('div');
+        p.className = 'meta';
+        p.style.marginTop = '6px';
+        p.textContent = l.desc || '';
+
+        textCol.appendChild(a);
+        textCol.appendChild(p);
+        titleRow.appendChild(logoThumb);
+        titleRow.appendChild(textCol);
+        left.appendChild(titleRow);
+
+        const right = document.createElement('div');
+        right.style.textAlign = 'right';
+        // tags
+        if (Array.isArray(l.tags) && l.tags.length) {
+          l.tags.slice(0,4).forEach(t => {
+            const span = document.createElement('span');
+            span.className = 'chip';
+            span.textContent = t;
+            right.appendChild(span);
+          });
+        }
+        // details button
+        const detailsBtn = document.createElement('button');
+        detailsBtn.textContent = 'Details';
+        detailsBtn.style.marginLeft = '8px';
+        detailsBtn.dataset.action = 'details';
+        detailsBtn.dataset.i = i;
+        detailsBtn.className = 'btn';
+        detailsBtn.style.background = 'transparent';
+        detailsBtn.style.color = '#dfe9ff';
+        detailsBtn.style.border = '1px solid rgba(255,255,255,0.04)';
+        right.appendChild(detailsBtn);
+
+        div.appendChild(left);
+        div.appendChild(right);
+        linksList.appendChild(div);
+      });
+    }
+
+    // handle click on details buttons
+    linksList.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-action="details"]');
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.i, 10);
+      if (isNaN(idx)) return;
+      showDetails(idx);
+    });
+
+    function clearDetailLogo(){
+      detailLogoContainer.innerHTML = '';
+    }
+
+    function showDetails(index){
+      const l = LINKS[index];
+      if (!l) return;
+      detailPanel.style.display = 'block';
+      clearDetailLogo();
+      const logoEl = makeLogoElement(l.url, l.title, 56);
+      detailLogoContainer.appendChild(logoEl);
+      detailTitle.textContent = l.title || l.url;
+      detailUrl.innerHTML = `<a href="${escape(l.url)}" target="_blank" rel="noopener noreferrer" class="small">${escape(l.url)}</a>`;
+      detailDesc.textContent = l.desc || '';
+      detailTags.innerHTML = '';
+      (l.tags || []).forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'chip';
+        span.textContent = t;
+        detailTags.appendChild(span);
+      });
+      openOriginal.href = l.url;
+      // preview: YouTube embed or iframe for other sites
+      detailPreview.innerHTML = '';
+      const y = youtubeEmbedUrl(l.url);
+      if (y) {
+        detailPreview.style.display = 'block';
+        const iframe = document.createElement('iframe');
+        iframe.src = y;
+        iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        detailPreview.appendChild(iframe);
+      } else if (l.url.startsWith('http')) {
+        // show iframe preview (sandboxed)
+        detailPreview.style.display = 'block';
+        const iframe = document.createElement('iframe');
+        iframe.src = l.url;
+        iframe.sandbox = 'allow-scripts allow-forms allow-popups';
+        detailPreview.appendChild(iframe);
+      } else {
+        detailPreview.style.display = 'none';
+      }
+      // scroll detail into view
+      detailPanel.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    closeDetail.addEventListener('click', () => {
+      detailPanel.style.display = 'none';
+      detailPreview.innerHTML = '';
+      clearDetailLogo();
+    });
+
+    q.addEventListener('input', (e) => render(e.target.value));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>

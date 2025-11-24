@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Directory — Helpful Links Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071018;--card:#0f1216;--muted:#9aa6bb;--accent1:#00eaff;--accent2:#7b2ff7}
+    *{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Poppins,system-ui;color:#eaf0ff;background:linear-gradient(180deg,var(--bg),#030306)}
+    .wrap{max-width:980px;margin:80px auto;padding:22px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0 0 8px 0;font-size:24px;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;color:transparent}
+    p.lead{color:var(--muted);margin:6px 0 18px 0}
+    .list{display:flex;flex-wrap:wrap;gap:12px}
+    .link{display:block;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.02);text-decoration:none;color:#dff5ff;border:1px solid rgba(255,255,255,0.02);min-width:180px;flex:0 1 auto}
+    .chip{font-size:13px;color:var(--muted);margin-top:8px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    @media (max-width:600px){.list{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="card">
+      <h1>Directory</h1>
+      <p class="lead">Quick links to pages and a read-only view of contacts, emails and other addresses.</p>
+
+      <div class="list" aria-label="site links">
+        <a class="link" href="index.html">Home — Helpful Links</a>
+        <a class="link" href="linkspage.html">Links — Manage links</a>
+        <a class="link" href="about.html">About — Project info</a>
+        <a class="link" href="contacts.html">Contacts — Edit & export</a>
+        <a class="link" href="directory.html" aria-current="page">Directory — This page</a>
+      </div>
+
+      <div style="margin-top:16px" class="chip">Tip: contacts are read from localStorage (key: contacts_v1). Use the Contacts page to add or export entries.</div>
+
+      <section style="margin-top:18px">
+        <h2 style="margin:0 0 8px 0">Read‑only summary</h2>
+        <p class="muted" style="color:var(--muted)">Open the public directory to see aggregated emails and addresses collected from saved contacts.</p>
+        <a class="link" href="contacts.html" style="margin-top:10px;display:inline-block">Open public directory</a>
+      </section>
+
+      <footer>© <span id="year"></span> • MR.MUTYABA DANIEL 207</footer>
+    </div>
+  </main>
+
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — MUTYABA INTER INTERNET LINKS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#343441; --card:#0f1113; --muted:#98a0b3;
+      --accent1:#00eaff; --accent2:#7b2ff7; --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#eaf0ff;background:linear-gradient(180deg,var(--bg) 0%, #070708 100%);-webkit-font-smoothing:antialiased}
+    .topbar{position:fixed;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;backdrop-filter: blur(6px);background: linear-gradient(180deg, rgba(11,11,13,0.6), rgba(11,11,13,0.35));border-bottom:1px solid rgba(255,255,255,0.03);z-index:20}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#04111a;box-shadow:0 6px 18px rgba(123,47,247,0.12)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:#dfe9ff;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;opacity:0.95}
+    nav a:hover{background:var(--glass)}
+    .container{max-width:1000px;margin:110px auto;padding:0 22px}
+    .card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:28px;border:1px solid rgba(255,255,255,0.03);box-shadow: 0 10px 30px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:30px;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    h2{margin:14px 0 6px 0}
+    p.lead{color:var(--muted);margin-top:12px;font-size:15px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:18px}
+    .meta{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .item{background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .muted{color:var(--muted);font-size:14px}
+    a.cta{display:inline-block;margin-top:10px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#04111a;font-weight:700;text-decoration:none}
+    footer{margin-top:28px;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,0.03)}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}.meta{order:2}}
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="logo">MR.</div>
+      <div>
+        <div style="font-weight:700">MUTYABA INTER INTERNET LINKS</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">EXPLORER, CLICK, ENJOY</div>
+      </div>
+    </div>
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="linkspage.html">Links</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="contacts.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <div class="card">
+      <h1>About MUTYABA INTER INTERNET LINKS</h1>
+      <p class="lead">MUTYABA INTER INTERNET LINKS is a minimalist, privacy-focused start page to collect, organize, and share useful URLs. It runs entirely in your browser and stores data locally — no servers required because i cant aford a server at the moment but u can help by funding sent to <a href="tel: +256705107207">0705107207</a> remember a giving hand is a receiving hand.</p>
+
+      <div class="grid">
+        <section>
+          <h2>Philosophy</h2>
+          <p class="muted">Keep things simple. Local-first storage means your links stay private unless you choose to share the file or host it. The design aims to be unobtrusive, fast, and pleasant to use daily.</p>
+
+          <h2 style="margin-top:18px">How it works</h2>
+          <div class="list">
+            <div class="item"><strong>Just scroll</strong><div class="muted">All entries are saved in the browser's localStorage. You can just scroll and get what you want your choice.</div></div>
+            <div class="item"><strong>click </strong><div class="muted">Click on the link tha has caught your eyes and make an account if needed.</div></div>
+            <div class="item"><strong>online friendly</strong><div class="muted">Once opened, pages work with an internet connection (except no links and fonts).</div></div>
+          </div>
+
+          <h2 style="margin-top:18px">Tips</h2>
+          <ul class="muted">
+            <li>Use descriptive searches for faster scanning or jus scroll</li>
+            <li>just click and browse</li>
+            <li>flow with the instructions fam</li>
+          </ul>
+        </section>
+
+        <aside class="meta" aria-labelledby="project-meta">
+          <h3 id="project-meta">Project details</h3>
+          <p class="muted">Version: <strong>1.0(self profession)</strong></p>
+          <p class="muted">Privacy: <strong>Local browser only</strong></p>
+          <p class="muted">License: <strong>Personal Use</strong></p>
+          <a class="cta" href="linkspage.html">Open Links</a>
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">Need help? Open the files in your editor or check the README in the folder.</div>
+        </aside>
+      </div>
+
+      <footer>
+        <div>
+          <strong>MUTYABA INTER INTERNET LINKS</strong>
+          <div class="muted">Made for simple personal browsing</div>
+        </div>
+        <div class="muted">© <span id="year"></span>DESIGNED BY MR.MUTYABA</div>
+      </footer>
+    </div>
+  </main>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

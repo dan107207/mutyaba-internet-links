@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contacts — Mutyaba inter internet links</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:rgb(23, 23, 54); --card:#243241; --muted:#98a0b3;
+      --accent1:#00eaff; --accent2:#7b2ff7; --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#eaf0ff;background:linear-gradient(180deg,var(--bg) 0%, #070708 100%);-webkit-font-smoothing:antialiased}
+    .topbar{position:fixed;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;backdrop-filter: blur(6px);background: linear-gradient(180deg, rgba(11,11,13,0.6), rgba(11,11,13,0.35));border-bottom:1px solid rgba(255,255,255,0.03);z-index:20}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#04111a;box-shadow:0 6px 18px rgba(123,47,247,0.12)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:#dfe9ff;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;opacity:0.95}
+    nav a:hover{background:var(--glass)}
+    .container{max-width:1100px;margin:110px auto;padding:0 22px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03)}
+    h1{margin:0 0 6px 0;font-size:22px;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    p.lead{color:var(--muted);margin:0 0 12px 0}
+    .list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+    .person{display:flex;justify-content:space-between;gap:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03)}
+    .left{flex:1}
+    .left h3{margin:0;font-size:16px}
+    .left p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+    .meta-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .chip{display:inline-block;padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+    a.email{color:var(--accent1);text-decoration:none;font-weight:600}
+    .small{color:var(--muted);font-size:13px}
+    @media (max-width:920px){.grid{grid-template-columns:1fr}.meta-list{flex-direction:row;flex-wrap:wrap;gap:8px}}
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="logo">MR.</div>
+      <div>
+        <div style="font-weight:700">Mutyaba inter internet links</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Contacts & addresses</div>
+      </div>
+    </div>
+    <nav role="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="linkspage.html">Links</a>
+      <a href="about.html">About</a>
+      <a href="contacts.html">Contacts</a>
+      <a href="directory.html" aria-current="page">Directory</a>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <h1>Directory</h1>
+    <p class="lead">Public view — read-only listing of contacts, collected emails and other addresses. Data is read from your local contacts store (if present) <B>I WILL UPDATE THIS SOON.</B></p>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="contacts-heading">
+        <h2 id="contacts-heading" style="margin:0;font-size:16px">Contacts</h2>
+        <div id="contactsList" class="list" aria-live="polite"></div>
+        <div id="noContacts" class="small" style="margin-top:10px">No contacts found in localStorage.</div>
+      </section>
+
+      <aside class="card" aria-labelledby="meta-heading">
+        <h2 id="meta-heading" style="margin:0;font-size:16px">Emails & Addresses;<a href="mutyabadanil@gmail.com"> mutyabadanil@gmail.com</h2>
+
+        <div style="margin-top:12px">
+          <div class="small">tel; <a href="tel:+256705107207">+256705107207</a></div>
+          <div id="emails" class="meta-list" style="margin-top:8px"></div>
+        </div>
+
+       
+        <div style="margin-top:16px">
+          <div class="small">instagram; <a href="https://www.instagram.com/mr.mutyaba_207">Mr.Mutyaba_207</a></div>
+          <div id="addresses" class="meta-list" style="margin-top:8px"></div>
+        </div>
+         <div style="margin-top:16px">
+          <div class="small">Other addresses; Kampala Kyebando</div>
+          <div id="addresses" class="meta-list" style="margin-top:8px"></div>
+        </div>
+        <div style="margin-top:16px" class="small">Tip: to include postal addresses for a contact, add an "address" property when creating/importing contacts or include a line starting with "Address:" in notes.</div>
+      </aside>
+    </div>
+
+    <footer style="margin-top:18px" class="small">© <span id="year"></span> • Designed by Mr.Mutyaba Daniel 207</footer>
+  </main>
+
+  <script>
+    // Reads contacts_v1 from localStorage (same key used by contacts page).
+    // Aggregates emails and addresses and renders a read-only directory.
+    const STORAGE_KEY = 'contacts_v1';
+    const contactsListEl = document.getElementById('contactsList');
+    const noContactsEl = document.getElementById('noContacts');
+    const emailEl = document.getElementById('emails');
+    const addrssesEl = document.getElementById('addresses');
+
+    function loadContacts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function extractAddresses(c) {
+      // prefer explicit address field
+      if (c.address && String(c.address).trim()) return [String(c.address).trim()];
+      // attempt to parse "Address:" lines in notes
+      const notes = String(c.notes || '');
+      const matches = [];
+      notes.split(/\r?\n/).forEach(line => {
+        const m = line.match(/^\s*(Address|Addr|Location)\s*:?\s*(.+)$/i);
+        if (m) matches.push(m[2].trim());
+      });
+      // also check for simple comma-separated patterns (fallback)
+      if (!matches.length) {
+        const commaParts = notes.match(/(\d{1,4}\s+[^,]+,\s*[^,\n]+,\s*[A-Za-z]{2,}\s*\d{3,})/);
+        if (commaParts) matches.push(commaParts[1].trim());
+      }
+      return matches;
+    }
+
+    function uniq(arr) {
+      return Array.from(new Set(arr.filter(Boolean).map(s => s.trim())));
+    }
+
+    function renderDirectory() {
+      const contacts = loadContacts();
+      contactsListEl.innerHTML = '';
+      emailsEl.innerHTML = '';
+      addressesEl.innerHTML = '';
+
+      if (!contacts.length) {
+        noContactsEl.style.display = 'block';
+      } else {
+        noContactsEl.style.display = 'none';
+        contacts.forEach(c => {
+          const el = document.createElement('div');
+          el.className = 'person';
+          const name = escapeHtml(c.name || '—');
+          const email = c.email ? `<a class="email" href="mailto:${encodeURIComponent(c.email)}">${escapeHtml(c.email)}</a>` : '';
+          const phone = c.phone ? escapeHtml(c.phone) : '';
+          const addrList = extractAddresses(c);
+
+          let details = '';
+          if (email) details += `<p>${email}${phone ? ' · ' + phone : ''}</p>`;
+          if (addrList.length) details += `<p class="small" style="margin-top:8px">${escapeHtml(addrList.join(' / '))}</p>`;
+          if (c.notes) details += `<p class="small" style="margin-top:8px;color:var(--muted)">${escapeHtml(c.notes)}</p>`;
+
+          el.innerHTML = `<div class="left"><h3>${name}</h3>${details}</div>`;
+          contactsListEl.appendChild(el);
+        });
+      }
+
+      // aggregate emails & addresses
+      const emails = uniq(contacts.map(c => c.email).filter(Boolean));
+      const addresses = uniq([].concat(...contacts.map(c => extractAddresses(c))));
+
+      if (emails.length) {
+        emails.forEach(e => {
+          const a = document.createElement('a');
+          a.href = `mailto:${encodeURIComponent(e)}`;
+          a.className = 'chip';
+          a.textContent = e;
+          emailsEl.appendChild(a);
+        });
+      } else {
+        emailsEl.innerHTML = '<div class="small">No emails found.</div>';
+      }
+
+      if (addresses.length) {
+        addresses.forEach(aStr => {
+          const span = document.createElement('div');
+          span.className = 'chip';
+          span.textContent = aStr;
+          addressesEl.appendChild(span);
+        });
+      } else {
+        addressesEl.innerHTML = '<div class="small">No addresses found.</div>';
+      }
+    }
+
+    function escapeHtml(s){ return String(s || '').replace(/[&<>"']/g, m=>'&#'+m.charCodeAt(0)+';'); }
+
+    // init
+    renderDirectory();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
